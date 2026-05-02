@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealthHer — Women's Health Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink: #D4537E;
+  --pink-light: #FBEAF0;
+  --pink-dark: #993556;
+  --pink-deep: #72243E;
+  --teal: #1D9E75;
+  --teal-light: #E1F5EE;
+  --teal-dark: #0F6E56;
+  --blue: #378ADD;
+  --blue-light: #E6F1FB;
+  --blue-dark: #185FA5;
+  --amber: #EF9F27;
+  --amber-light: #FAEEDA;
+  --text: #1a1a1a;
+  --text-muted: #6b6b6b;
+  --text-faint: #a0a0a0;
+  --bg: #faf9f7;
+  --bg-card: #ffffff;
+  --bg-surface: #f4f2ef;
+  --border: rgba(0,0,0,0.08);
+  --border-strong: rgba(0,0,0,0.14);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 2px 16px rgba(0,0,0,0.07);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.10);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(250,249,247,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  height: 64px;
+  gap: 2rem;
+}
+
+.nav-brand {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px;
+  color: var(--pink-dark);
+  text-decoration: none;
+  margin-right: auto;
+  letter-spacing: -0.3px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+}
+
+.nav-links a {
+  padding: 7px 16px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.18s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-links a:hover { background: var(--bg-surface); color: var(--text); }
+.nav-links a.active { background: var(--pink-light); color: var(--pink-dark); }
+
+.nav-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+
+.nav-cta {
+  background: var(--pink-dark);
+  color: white !important;
+  padding: 8px 20px !important;
+  border-radius: 50px !important;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+.nav-cta:hover { background: var(--pink-deep) !important; }
+
+/* ─── PAGES ─── */
+.page { display: none; animation: fadeIn 0.25s ease; }
+.page.active { display: block; }
+
+@keyframes fadeIn { from { opacity:0; transform: translateY(6px); } to { opacity:1; transform: translateY(0); } }
+
+/* ─── HOME PAGE ─── */
+.hero {
+  min-height: calc(100vh - 64px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 20%, rgba(212,83,126,0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 80% 80%, rgba(29,158,117,0.09) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 60% 20%, rgba(55,138,221,0.07) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--pink-light);
+  color: var(--pink-dark);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 16px;
+  border-radius: 50px;
+  margin-bottom: 2rem;
+  border: 1px solid rgba(212,83,126,0.2);
+}
+
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(40px, 7vw, 72px);
+  line-height: 1.08;
+  letter-spacing: -1.5px;
+  color: var(--text);
+  max-width: 800px;
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--pink-dark);
+}
+
+.hero p {
+  font-size: 18px;
+  color: var(--text-muted);
+  max-width: 520px;
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 4rem;
+}
+
+.btn-primary {
+  background: var(--pink-dark);
+  color: white;
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.18s;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-primary:hover { background: var(--pink-deep); transform: translateY(-1px); box-shadow: 0 4px 20px rgba(153,53,86,0.3); }
+
+.btn-secondary {
+  background: white;
+  color: var(--text);
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 500;
+  border: 1.5px solid var(--border-strong);
+  cursor: pointer;
+  transition: all 0.18s;
+  text-decoration: none;
+}
+.btn-secondary:hover { border-color: var(--pink); color: var(--pink-dark); transform: translateY(-1px); }
+
+.hero-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 900px;
+  width: 100%;
+}
+
+.hero-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  text-align: left;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+.hero-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+
+.card-module-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 50px;
+  margin-bottom: 1rem;
+  display: inline-block;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.badge-m1 { background: var(--blue-light); color: var(--blue-dark); }
+.badge-m2 { background: var(--pink-light); color: var(--pink-dark); }
+.badge-m3 { background: var(--teal-light); color: var(--teal-dark); }
+
+.card-icon { font-size: 32px; margin-bottom: 0.75rem; display: block; }
+.hero-card h3 { font-family: 'DM Serif Display', serif; font-size: 20px; margin-bottom: 0.5rem; color: var(--text); }
+.hero-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+/* ─── STATS BAR ─── */
+.stats-bar {
+  background: var(--text);
+  color: white;
+  padding: 2.5rem 4rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  text-align: center;
+}
+.stat-val { font-family: 'DM Serif Display', serif; font-size: 36px; color: var(--pink-light); }
+.stat-label { font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+
+/* ─── FEATURES SECTION ─── */
+.section {
+  padding: 5rem 4rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--pink);
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+  color: var(--text);
+  margin-bottom: 1rem;
+  max-width: 600px;
+}
+
+.section-desc {
+  font-size: 16px;
+  color: var(--text-muted);
+  line-height: 1.7;
+  max-width: 540px;
+  margin-bottom: 3rem;
+  font-weight: 300;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.feature-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  transition: box-shadow 0.2s;
+}
+.feature-card:hover { box-shadow: var(--shadow); }
+
+.feature-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 1rem;
+}
+
+.fi-pink { background: var(--pink-light); }
+.fi-teal { background: var(--teal-light); }
+.fi-blue { background: var(--blue-light); }
+.fi-amber { background: var(--amber-light); }
+
+.feature-card h4 { font-size: 16px; font-weight: 600; margin-bottom: 0.5rem; }
+.feature-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+/* ─── INNER APP PAGES ─── */
+.app-layout {
+  display: flex;
+  min-height: calc(100vh - 64px);
+}
+
+.app-sidebar {
+  width: 240px;
+  min-width: 240px;
+  background: white;
+  border-right: 1px solid var(--border);
+  padding: 2rem 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-section-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  padding: 0 1.5rem;
+  margin-bottom: 0.5rem;
+  margin-top: 1.5rem;
+}
+.sidebar-section-label:first-child { margin-top: 0; }
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 1.5rem;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text-muted);
+  transition: all 0.15s;
+  border-right: 3px solid transparent;
+}
+.sidebar-item:hover { background: var(--bg-surface); color: var(--text); }
+.sidebar-item.active { background: var(--pink-light); color: var(--pink-dark); border-right-color: var(--pink); font-weight: 500; }
+
+.sidebar-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+.app-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2.5rem 3rem;
+  background: var(--bg);
+}
+
+.content-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.content-title { font-family: 'DM Serif Display', serif; font-size: 30px; letter-spacing: -0.3px; margin-bottom: 4px; }
+.content-sub { font-size: 14px; color: var(--text-muted); }
+
+/* ─── DASHBOARD ─── */
+.metrics-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.metric-tile {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1.25rem;
+}
+.metric-tile-label { font-size: 12px; color: var(--text-faint); margin-bottom: 8px; }
+.metric-tile-val { font-family: 'DM Serif Display', serif; font-size: 28px; color: var(--text); }
+.metric-tile-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+.card-head { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 1rem; }
+
+/* ─── CALENDAR ─── */
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.cal-hdr { text-align: center; font-size: 11px; color: var(--text-faint); font-weight: 500; padding: 4px 0; }
+.cal-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--text);
+  transition: background 0.12s;
+}
+.cal-day:hover { background: var(--bg-surface); }
+.cal-day.period { background: var(--pink-light); color: var(--pink-dark); font-weight: 600; }
+.cal-day.fertile { background: var(--teal-light); color: var(--teal-dark); font-weight: 500; }
+.cal-day.ovulation { background: var(--teal); color: white; font-weight: 600; }
+.cal-day.today { border: 2px solid var(--pink); color: var(--pink-dark); font-weight: 600; }
+.cal-day.empty { pointer-events: none; }
+
+.cal-legend { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
+.leg-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); }
+.leg-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+/* ─── SYMPTOMS ─── */
+.symp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.symp-btn {
+  padding: 10px 14px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: white;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text-muted);
+  text-align: left;
+  transition: all 0.15s;
+}
+.symp-btn:hover { background: var(--bg-surface); }
+.symp-btn.on { background: var(--pink-light); color: var(--pink-dark); border-color: var(--pink); font-weight: 500; }
+
+/* ─── PREDICTION ─── */
+.inp-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.inp-row label { font-size: 13px; color: var(--text-muted); min-width: 130px; }
+.inp-row input, .inp-row select {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: white;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.inp-row input:focus, .inp-row select:focus { border-color: var(--pink); }
+
+.pred-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--pink-dark);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  margin-top: 0.75rem;
+  transition: background 0.15s, transform 0.1s;
+}
+.pred-btn:hover { background: var(--pink-deep); }
+.pred-btn:active { transform: scale(0.99); }
+
+.pred-result {
+  display: none;
+  background: linear-gradient(135deg, var(--pink-light) 0%, white 100%);
+  border: 1px solid rgba(212,83,126,0.2);
+  border-radius: var(--radius-sm);
+  padding: 1.25rem;
+  margin-top: 1rem;
+}
+.pred-result.show { display: block; animation: fadeIn 0.2s ease; }
+.pred-result-label { font-size: 11px; color: var(--pink); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+.pred-result-val { font-family: 'DM Serif Display', serif; font-size: 24px; color: var(--pink-deep); margin-bottom: 8px; }
+.pred-result-sub { font-size: 13px; color: var(--pink-dark); line-height: 1.6; }
+
+/* ─── ALERTS ─── */
+.alert { padding: 12px 16px; border-radius: var(--radius-sm); font-size: 13px; line-height: 1.6; margin-top: 1rem; border-left: 3px solid; }
+.alert-pink { background: var(--pink-light); color: var(--pink-dark); border-color: var(--pink); }
+.alert-teal { background: var(--teal-light); color: var(--teal-dark); border-color: var(--teal); }
+.alert-blue { background: var(--blue-light); color: var(--blue-dark); border-color: var(--blue); }
+.alert-amber { background: var(--amber-light); color: #7a4e08; border-color: var(--amber); }
+
+/* ─── TIMELINE ─── */
+.tl { display: flex; flex-direction: column; }
+.tl-item { display: flex; gap: 1rem; padding: 0.875rem 0; border-bottom: 1px solid var(--border); }
+.tl-item:last-child { border-bottom: none; }
+.tl-wk { min-width: 56px; font-size: 12px; font-weight: 600; color: var(--teal-dark); }
+.tl-body { flex: 1; }
+.tl-title { font-size: 13px; font-weight: 600; color: var(--text); }
+.tl-desc { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+/* ─── PROGRESS ─── */
+.prog-wrap { height: 10px; background: var(--bg-surface); border-radius: 5px; overflow: hidden; margin: 0.75rem 0; }
+.prog-bar { height: 100%; border-radius: 5px; transition: width 0.4s ease; }
+
+/* ─── WEEK CONTROLS ─── */
+.week-ctrl { display: flex; align-items: center; gap: 12px; margin-bottom: 1.25rem; }
+.wk-btn {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  background: white;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+  color: var(--text);
+}
+.wk-btn:hover { background: var(--teal-light); border-color: var(--teal); color: var(--teal-dark); }
+.wk-label { flex: 1; text-align: center; font-family: 'DM Serif Display', serif; font-size: 20px; }
+
+/* ─── BABY INFO ─── */
+.baby-card { text-align: center; padding: 1.5rem; }
+.baby-emoji-big { font-size: 56px; display: block; margin-bottom: 0.75rem; line-height: 1; }
+.baby-name-big { font-family: 'DM Serif Display', serif; font-size: 20px; margin-bottom: 4px; }
+.baby-size-sub { font-size: 13px; color: var(--text-muted); }
+.trimester-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 50px;
+  margin-bottom: 0.5rem;
+}
+.t1 { background: var(--blue-light); color: var(--blue-dark); }
+.t2 { background: var(--amber-light); color: #7a4e08; }
+.t3 { background: var(--teal-light); color: var(--teal-dark); }
+
+/* ─── TIPS LIST ─── */
+.tips { display: flex; flex-direction: column; gap: 8px; }
+.tip { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; background: var(--bg-surface); border-radius: var(--radius-sm); }
+.tip-ico { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+.tip-txt { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+/* ─── ABOUT PAGE ─── */
+.about-hero {
+  background: var(--text);
+  color: white;
+  padding: 5rem 4rem;
+  text-align: center;
+}
+.about-hero h1 { font-family: 'DM Serif Display', serif; font-size: 48px; letter-spacing: -1px; margin-bottom: 1rem; }
+.about-hero p { font-size: 17px; color: rgba(255,255,255,0.65); max-width: 520px; margin: 0 auto; line-height: 1.7; font-weight: 300; }
+
+.about-section { max-width: 900px; margin: 0 auto; padding: 4rem 2rem; }
+.about-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.about-card { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; }
+.about-card-ico { font-size: 36px; margin-bottom: 1rem; display: block; }
+.about-card h3 { font-family: 'DM Serif Display', serif; font-size: 20px; margin-bottom: 0.5rem; }
+.about-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+.tech-stack { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 2rem; }
+.tech-item { display: flex; align-items: center; gap: 12px; padding: 1rem 1.25rem; background: white; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.tech-tag { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 50px; }
+.tech-info h5 { font-size: 14px; font-weight: 600; }
+.tech-info p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--text);
+  color: rgba(255,255,255,0.55);
+  text-align: center;
+  padding: 2.5rem;
+  font-size: 13px;
+  line-height: 1.6;
+}
+footer strong { color: rgba(255,255,255,0.9); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .hero-cards { grid-template-columns: 1fr; }
+  .features-grid { grid-template-columns: 1fr; }
+  .metrics-row { grid-template-columns: 1fr 1fr; }
+  .two-col { grid-template-columns: 1fr; }
+  .app-sidebar { display: none; }
+  .stats-bar { grid-template-columns: 1fr 1fr; }
+  .about-grid { grid-template-columns: 1fr; }
+  .section { padding: 3rem 1.5rem; }
+  nav { padding: 0 1rem; gap: 0.5rem; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#" onclick="showPage('home')">HealthHer</a>
+  <ul class="nav-links">
+    <li><a id="nav-home" class="active" onclick="showPage('home')">Home</a></li>
+    <li><a id="nav-teen" onclick="showPage('teen')"><span class="nav-dot" style="background:#378ADD;"></span>Teen</a></li>
+    <li><a id="nav-adult" onclick="showPage('adult')"><span class="nav-dot" style="background:#D4537E;"></span>Cycle & Fertility</a></li>
+    <li><a id="nav-pregnancy" onclick="showPage('pregnancy')"><span class="nav-dot" style="background:#1D9E75;"></span>Pregnancy</a></li>
+    <li><a id="nav-about" onclick="showPage('about')">About</a></li>
+  </ul>
+  <button class="nav-cta" onclick="showPage('adult')">Open App</button>
+</nav>
+
+<!-- ════════════════════════ HOME PAGE ════════════════════════ -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-pill">🌸 AI-powered women's health platform</div>
+    <h1>Track every stage of your <em>health journey</em></h1>
+    <p>From first period to fertility to pregnancy — HealthHer uses AI and machine learning to give you personalised health insights at every stage of life.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showPage('adult')">Start tracking free →</button>
+      <button class="btn-secondary" onclick="showPage('about')">How it works</button>
+    </div>
+    <div class="hero-cards">
+      <div class="hero-card" onclick="showPage('teen')">
+        <span class="card-module-badge badge-m1">Module 1</span>
+        <span class="card-icon">🌀</span>
+        <h3>Teen Tracker</h3>
+        <p>Simple, safe period calendar with mood tracking and cycle education for ages 12–17.</p>
+      </div>
+      <div class="hero-card" onclick="showPage('adult')">
+        <span class="card-module-badge badge-m2">Module 2</span>
+        <span class="card-icon">🧬</span>
+        <h3>Cycle & Fertility</h3>
+        <p>AI-powered ovulation prediction, fertile window detection, and PCOS risk flagging using your cycle history.</p>
+      </div>
+      <div class="hero-card" onclick="showPage('pregnancy')">
+        <span class="card-module-badge badge-m3">Module 3</span>
+        <span class="card-icon">🤰</span>
+        <h3>Pregnancy Tracker</h3>
+        <p>Week-by-week baby growth, health tips, milestone tracking, and appointment reminders.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-bar">
+    <div><div class="stat-val">3</div><div class="stat-label">Smart modules</div></div>
+    <div><div class="stat-val">40</div><div class="stat-label">Pregnancy weeks tracked</div></div>
+    <div><div class="stat-val">ML</div><div class="stat-label">AI prediction engine</div></div>
+    <div><div class="stat-val">AES</div><div class="stat-label">Encrypted data</div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Features</div>
+    <div class="section-title">Everything you need in one place</div>
+    <div class="section-desc">Built with React, Node.js, Python ML, and MongoDB — HealthHer brings research-backed women's health tracking to your fingertips.</div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon fi-pink">🤖</div>
+        <h4>AI Prediction Engine</h4>
+        <p>Linear regression model trained on your cycle history predicts your next period, ovulation, and fertile window with improving accuracy.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-teal">📊</div>
+        <p></p><h4>PCOS Risk Detection</h4>
+        <p>Automatic cycle variation analysis flags potential PCOS risk when irregularities exceed clinically relevant thresholds.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-blue">📅</div>
+        <h4>Smart Calendar</h4>
+        <p>Visual calendar shows period days, fertile windows, and ovulation estimates colour-coded for quick understanding.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-amber">🔒</div>
+        <h4>Privacy First</h4>
+        <p>All health data encrypted with AES-256. Inspired by research highlighting data risks in period tracking apps.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-pink">😊</div>
+        <h4>Symptom Tracking</h4>
+        <p>Log mood, pain, and physical symptoms daily. More data means better AI predictions and richer health insights.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-teal">🌱</div>
+        <h4>Auto Mode Switching</h4>
+        <p>App intelligently adapts as users grow — from teen tracker to adult fertility to pregnancy mode seamlessly.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <strong>HealthHer</strong> — AI-Driven Personalised Women's Health Tracking System<br>
+    Final Year B.E. Portfolio Project · React.js · Node.js · Python ML · MongoDB<br>
+    <span style="font-size:12px; margin-top:4px; display:block;">For educational and portfolio purposes only. Not a substitute for medical advice.</span>
+  </footer>
+</div>
+
+<!-- ════════════════════════ TEEN PAGE ════════════════════════ -->
+<div class="page" id="page-teen">
+  <div class="app-layout">
+    <aside class="app-sidebar">
+      <div class="sidebar-section-label">Module 1 — Teen</div>
+      <div class="sidebar-item active" onclick="teenTab('calendar', this)"><span class="sidebar-dot" style="background:#378ADD;"></span>Period Calendar</div>
+      <div class="sidebar-item" onclick="teenTab('mood', this)"><span class="sidebar-dot" style="background:#D4537E;"></span>Mood & Symptoms</div>
+      <div class="sidebar-item" onclick="teenTab('learn', this)"><span class="sidebar-dot" style="background:#EF9F27;"></span>Learn</div>
+      <div class="sidebar-section-label" style="margin-top:auto; padding-bottom:0.5rem;">Navigation</div>
+      <div class="sidebar-item" onclick="showPage('home')">← Back to home</div>
+    </aside>
+    <div class="app-content">
+      <!-- CALENDAR TAB -->
+      <div id="teen-calendar" class="teen-tab">
+        <div class="content-header">
+          <div class="content-title">Period Calendar</div>
+          <div class="content-sub">Module 1 · Simple, friendly tracking for ages 12–17</div>
+        </div>
+        <div class="metrics-row" style="grid-template-columns: repeat(3, 1fr);">
+          <div class="metric-tile">
+            <div class="metric-tile-label">Last period started</div>
+            <div class="metric-tile-val">Apr 18</div>
+            <div class="metric-tile-sub">14 days ago</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-tile-label">Average cycle</div>
+            <div class="metric-tile-val">28 days</div>
+            <div class="metric-tile-sub">Based on 3 cycles</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-tile-label">Next period (est.)</div>
+            <div class="metric-tile-val">May 16</div>
+            <div class="metric-tile-sub">In 14 days</div>
+          </div>
+        </div>
+        <div class="two-col" style="margin-top:1.5rem;">
+          <div class="card">
+            <div class="card-head">May 2026</div>
+            <div class="cal-grid" id="teen-cal-grid"></div>
+            <div class="cal-legend">
+              <div class="leg-item"><div class="leg-dot" style="background:var(--pink);"></div>Period days</div>
+              <div class="leg-item"><div class="leg-dot" style="border: 2px solid var(--pink);"></div>Today</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">Cycle history</div>
+            <div class="tl">
+              <div class="tl-item"><div class="tl-wk" style="color:var(--blue-dark);">Feb</div><div class="tl-body"><div class="tl-title">27 day cycle</div><div class="tl-desc">Feb 3 → Mar 1 · Duration: 5 days</div></div></div>
+              <div class="tl-item"><div class="tl-wk" style="color:var(--blue-dark);">Mar</div><div class="tl-body"><div class="tl-title">29 day cycle</div><div class="tl-desc">Mar 1 → Mar 29 · Duration: 4 days</div></div></div>
+              <div class="tl-item"><div class="tl-wk" style="color:var(--blue-dark);">Apr</div><div class="tl-body"><div class="tl-title">28 day cycle</div><div class="tl-desc">Apr 18 → May 16 · Ongoing</div></div></div>
+            </div>
+            <div class="alert alert-blue" style="margin-top:1rem;">Your cycles are getting more regular — that's completely normal as your body settles into a rhythm.</div>
+          </div>
+        </div>
+      </div>
+      <!-- MOOD TAB -->
+      <div id="teen-mood" class="teen-tab" style="display:none;">
+        <div class="content-header">
+          <div class="content-title">Mood & Symptoms</div>
+          <div class="content-sub">How are you feeling today, May 2?</div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">How are you feeling?</div>
+            <div class="symp-grid">
+              <button class="symp-btn" onclick="this.classList.toggle('on')">😊 Happy</button>
+              <button class="symp-btn" onclick="this.classList.toggle('on')">😞 Sad</button>
+              <button class="symp-btn" onclick="this.classList.toggle('on')">😤 Irritable</button>
+              <button class="symp-btn" onclick="this.classList.toggle('on')">😴 Tired</button>
+              <button class="symp-btn" onclick="this.classList.toggle('on')">🤕 Cramps</button>
+              <button class="symp-btn" onclick="this.classList.toggle('on')">🤢 Nausea</button>
+              <button class="symp-btn" onclick="this.classList.toggle('on')">🤯 Headache</button>
+              <button class="symp-btn" onclick="this.classList.toggle('on')">💪 Energetic</button>
+              <button class="symp-btn" onclick="this.classList.toggle('on')">😰 Anxious</button>
+              <button class="symp-btn" onclick="this.classList.toggle('on')">🌸 Bloated</button>
+            </div>
+            <button class="pred-btn" style="background:var(--blue-dark);" onclick="alert('Symptoms saved for today!')">Save today\'s log</button>
+          </div>
+          <div class="card">
+            <div class="card-head">Pain level today</div>
+            <div style="margin-bottom:1rem;">
+              <input type="range" min="0" max="10" value="2" id="pain-slider" style="width:100%; margin-bottom:8px;" oninput="document.getElementById('pain-val').textContent=this.value">
+              <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted);">
+                <span>No pain</span>
+                <span style="font-size:14px; font-weight:600; color:var(--pink-dark);" id="pain-val">2</span>
+                <span>Severe</span>
+              </div>
+            </div>
+            <div class="card-head" style="margin-top:1rem;">Energy level</div>
+            <div>
+              <input type="range" min="0" max="10" value="7" id="energy-slider" style="width:100%; margin-bottom:8px;" oninput="document.getElementById('energy-val').textContent=this.value">
+              <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted);">
+                <span>Exhausted</span>
+                <span style="font-size:14px; font-weight:600; color:var(--teal-dark);" id="energy-val">7</span>
+                <span>Energetic</span>
+              </div>
+            </div>
+            <div class="alert alert-pink" style="margin-top:1rem;">Logging symptoms daily helps the AI learn your patterns and give better predictions.</div>
+          </div>
+        </div>
+      </div>
+      <!-- LEARN TAB -->
+      <div id="teen-learn" class="teen-tab" style="display:none;">
+        <div class="content-header">
+          <div class="content-title">Learn</div>
+          <div class="content-sub">Understanding your cycle — simple, clear explanations</div>
+        </div>
+        <div class="features-grid" style="margin-top:0;">
+          <div class="feature-card">
+            <div class="feature-icon fi-pink">📖</div>
+            <h4>What is a menstrual cycle?</h4>
+            <p>A cycle is the time from the first day of one period to the first day of the next. A typical cycle is 21–35 days. Yours may vary — that's completely normal.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon fi-blue">❓</div>
+            <h4>Why do I have cramps?</h4>
+            <p>Cramps happen when the uterus contracts to shed its lining. A warm water bottle and gentle movement can help. Severe cramps should always be checked by a doctor.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon fi-amber">💛</div>
+            <h4>Mood changes are normal</h4>
+            <p>Hormones fluctuate throughout your cycle and can affect mood, energy, and concentration. Tracking how you feel helps you understand your own patterns.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ ADULT PAGE ════════════════════════ -->
+<div class="page" id="page-adult">
+  <div class="app-layout">
+    <aside class="app-sidebar">
+      <div class="sidebar-section-label">Module 2 — Fertility</div>
+      <div class="sidebar-item active" onclick="adultTab('overview', this)"><span class="sidebar-dot" style="background:#D4537E;"></span>Overview</div>
+      <div class="sidebar-item" onclick="adultTab('predict', this)"><span class="sidebar-dot" style="background:#993556;"></span>AI Predictor</div>
+      <div class="sidebar-item" onclick="adultTab('calendar', this)"><span class="sidebar-dot" style="background:#EF9F27;"></span>Fertile Calendar</div>
+      <div class="sidebar-item" onclick="adultTab('pcos', this)"><span class="sidebar-dot" style="background:#E24B4A;"></span>PCOS Risk Check</div>
+      <div class="sidebar-section-label" style="margin-top:auto; padding-bottom:0.5rem;">Navigation</div>
+      <div class="sidebar-item" onclick="showPage('home')">← Back to home</div>
+    </aside>
+    <div class="app-content">
+
+      <!-- OVERVIEW -->
+      <div id="adult-overview" class="adult-tab">
+        <div class="content-header">
+          <div class="content-title">Cycle & Fertility Overview</div>
+          <div class="content-sub">Module 2 · AI-powered cycle tracking and ovulation prediction</div>
+        </div>
+        <div class="metrics-row">
+          <div class="metric-tile">
+            <div class="metric-tile-label">Cycle day</div>
+            <div class="metric-tile-val">Day 14</div>
+            <div class="metric-tile-sub">Of 28-day cycle</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-tile-label">Fertile window</div>
+            <div class="metric-tile-val" style="color:var(--teal);">Active</div>
+            <div class="metric-tile-sub">Days 12–16</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-tile-label">Next period</div>
+            <div class="metric-tile-val">May 16</div>
+            <div class="metric-tile-sub">In 14 days</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-tile-label">PCOS risk</div>
+            <div class="metric-tile-val" style="color:var(--teal);">Low</div>
+            <div class="metric-tile-sub">Regular cycles</div>
+          </div>
+        </div>
+        <div class="two-col" style="margin-top:1.5rem;">
+          <div class="card">
+            <div class="card-head">May 2026 — Cycle view</div>
+            <div class="cal-grid" id="adult-cal-grid"></div>
+            <div class="cal-legend">
+              <div class="leg-item"><div class="leg-dot" style="background:var(--pink-light); border: 1px solid var(--pink);"></div>Period</div>
+              <div class="leg-item"><div class="leg-dot" style="background:var(--teal-light); border: 1px solid var(--teal);"></div>Fertile</div>
+              <div class="leg-item"><div class="leg-dot" style="background:var(--teal);"></div>Ovulation est.</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">Today's insight</div>
+            <div class="alert alert-teal" style="margin-top:0;">You are currently in your estimated fertile window (Day 12–16). Ovulation is estimated around Day 14.</div>
+            <div style="margin-top:1.25rem;">
+              <div class="card-head">Cycle phase</div>
+              <div class="prog-wrap">
+                <div class="prog-bar" style="background:var(--pink); width:50%;"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted);">
+                <span>Menstrual</span><span>Follicular</span><span style="color:var(--teal);font-weight:600;">Ovulation</span><span>Luteal</span>
+              </div>
+            </div>
+            <div style="margin-top:1.25rem;">
+              <div class="tips">
+                <div class="tip"><span class="tip-ico">💊</span><span class="tip-txt">Consider taking folic acid if planning a pregnancy</span></div>
+                <div class="tip"><span class="tip-ico">🌡️</span><span class="tip-txt">Track basal body temperature for better ovulation prediction</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI PREDICTOR -->
+      <div id="adult-predict" class="adult-tab" style="display:none;">
+        <div class="content-header">
+          <div class="content-title">AI Cycle Predictor</div>
+          <div class="content-sub">Enter your past cycle lengths — the ML model predicts your next period, ovulation, and fertile window</div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">Your cycle history (days)</div>
+            <div class="inp-row"><label>Cycle 1 length</label><input type="number" id="c1" value="27" min="18" max="50"></div>
+            <div class="inp-row"><label>Cycle 2 length</label><input type="number" id="c2" value="28" min="18" max="50"></div>
+            <div class="inp-row"><label>Cycle 3 length</label><input type="number" id="c3" value="29" min="18" max="50"></div>
+            <div class="inp-row"><label>Cycle 4 (optional)</label><input type="number" id="c4" placeholder="Leave blank" min="18" max="50"></div>
+            <div class="inp-row"><label>Last period date</label><input type="date" id="last-date" value="2026-04-18"></div>
+            <button class="pred-btn" onclick="runPrediction()">Run AI prediction →</button>
+            <div class="pred-result" id="pred-result">
+              <div class="pred-result-label">Predicted next period</div>
+              <div class="pred-result-val" id="pred-date">—</div>
+              <div class="pred-result-sub" id="pred-details">—</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">How the AI model works</div>
+            <div class="tl">
+              <div class="tl-item">
+                <div class="tl-wk" style="color:var(--pink-dark);">Step 1</div>
+                <div class="tl-body"><div class="tl-title">Collect cycle lengths</div><div class="tl-desc">Historical data forms the training set (X = past cycle, y = next cycle)</div></div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-wk" style="color:var(--pink-dark);">Step 2</div>
+                <div class="tl-body"><div class="tl-title">Linear regression</div><div class="tl-desc">sklearn.LinearRegression fits a line: next_cycle = m × avg + b</div></div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-wk" style="color:var(--pink-dark);">Step 3</div>
+                <div class="tl-body"><div class="tl-title">Predict ovulation</div><div class="tl-desc">Ovulation ≈ next_period − 14 days (luteal phase constant)</div></div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-wk" style="color:var(--pink-dark);">Step 4</div>
+                <div class="tl-body"><div class="tl-title">Fertile window</div><div class="tl-desc">5 days before ovulation + 1 day after = 6-day fertile window</div></div>
+              </div>
+            </div>
+            <div class="alert alert-pink">In the real backend, this runs as a Python Flask API using scikit-learn, called by your Node.js server.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FERTILE CALENDAR -->
+      <div id="adult-calendar" class="adult-tab" style="display:none;">
+        <div class="content-header">
+          <div class="content-title">Fertile Calendar</div>
+          <div class="content-sub">Visual view of your period, fertile window, and ovulation estimate</div>
+        </div>
+        <div class="card">
+          <div class="card-head">May 2026 — Full month</div>
+          <div class="cal-grid" id="adult-cal-big"></div>
+          <div class="cal-legend" style="margin-top:1rem; gap:1.5rem;">
+            <div class="leg-item"><div class="leg-dot" style="background:var(--pink-light); border: 1px solid var(--pink);"></div>Period (Days 1–5)</div>
+            <div class="leg-item"><div class="leg-dot" style="background:var(--teal-light); border: 1px solid var(--teal);"></div>Fertile window (Days 9–14)</div>
+            <div class="leg-item"><div class="leg-dot" style="background:var(--teal);"></div>Estimated ovulation (Day 14)</div>
+            <div class="leg-item"><div class="leg-dot" style="border: 2px solid var(--pink);"></div>Today (May 2)</div>
+          </div>
+        </div>
+        <div class="alert alert-teal" style="margin-top:1.5rem;">Your fertile window is May 11–16. Ovulation is estimated around May 14 based on your average 28-day cycle.</div>
+      </div>
+
+      <!-- PCOS -->
+      <div id="adult-pcos" class="adult-tab" style="display:none;">
+        <div class="content-header">
+          <div class="content-title">PCOS Risk Check</div>
+          <div class="content-sub">Cycle irregularity analysis — for informational purposes only, not a medical diagnosis</div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">Enter your recent cycles</div>
+            <div class="inp-row"><label>Cycle 1 (days)</label><input type="number" id="p1" value="27" min="18" max="90"></div>
+            <div class="inp-row"><label>Cycle 2 (days)</label><input type="number" id="p2" value="28" min="18" max="90"></div>
+            <div class="inp-row"><label>Cycle 3 (days)</label><input type="number" id="p3" value="30" min="18" max="90"></div>
+            <div class="inp-row"><label>Cycle 4 (days)</label><input type="number" id="p4" value="29" min="18" max="90"></div>
+            <button class="pred-btn" style="background:var(--pink-deep);" onclick="checkPCOS()">Analyse cycle regularity</button>
+            <div class="pred-result" id="pcos-result">
+              <div class="pred-result-label">PCOS Risk Level</div>
+              <div class="pred-result-val" id="pcos-level">—</div>
+              <div class="pred-result-sub" id="pcos-detail">—</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">What is PCOS?</div>
+            <div class="tips">
+              <div class="tip"><span class="tip-ico">🔬</span><span class="tip-txt">Polycystic Ovary Syndrome (PCOS) is a hormonal disorder causing irregular periods, excess androgen, and often polycystic ovaries.</span></div>
+              <div class="tip"><span class="tip-ico">📊</span><span class="tip-txt">Cycles longer than 35 days or with variation greater than 7–8 days may indicate irregular ovulation — a key PCOS indicator.</span></div>
+              <div class="tip"><span class="tip-ico">⚕️</span><span class="tip-txt">This app provides informational flagging only. Always consult a gynaecologist for a proper PCOS diagnosis.</span></div>
+              <div class="tip"><span class="tip-ico">💚</span><span class="tip-txt">Regular cycle tracking is the best early indicator — the more data you log, the more accurate the analysis becomes.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ PREGNANCY PAGE ════════════════════════ -->
+<div class="page" id="page-pregnancy">
+  <div class="app-layout">
+    <aside class="app-sidebar">
+      <div class="sidebar-section-label">Module 3 — Pregnancy</div>
+      <div class="sidebar-item active" onclick="pregTab('tracker', this)"><span class="sidebar-dot" style="background:#1D9E75;"></span>Week Tracker</div>
+      <div class="sidebar-item" onclick="pregTab('milestones', this)"><span class="sidebar-dot" style="background:#0F6E56;"></span>Milestones</div>
+      <div class="sidebar-item" onclick="pregTab('reminders', this)"><span class="sidebar-dot" style="background:#EF9F27;"></span>Appointments</div>
+      <div class="sidebar-section-label" style="margin-top:auto; padding-bottom:0.5rem;">Navigation</div>
+      <div class="sidebar-item" onclick="showPage('home')">← Back to home</div>
+    </aside>
+    <div class="app-content">
+
+      <!-- TRACKER -->
+      <div id="preg-tracker" class="preg-tab">
+        <div class="content-header">
+          <div class="content-title">Pregnancy Tracker</div>
+          <div class="content-sub">Module 3 · Week-by-week baby growth and health guidance</div>
+        </div>
+        <div class="card" style="margin-bottom:1.5rem;">
+          <div class="week-ctrl">
+            <button class="wk-btn" onclick="changeWeek(-1)">←</button>
+            <div class="wk-label" id="wk-label">Week 12</div>
+            <button class="wk-btn" onclick="changeWeek(1)">→</button>
+          </div>
+          <div class="prog-wrap">
+            <div class="prog-bar" id="preg-prog" style="background:var(--teal); width:30%;"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); margin-bottom:1rem;">
+            <span>Week 1</span>
+            <span id="trimester-tag">First trimester</span>
+            <span>Week 40</span>
+          </div>
+          <div class="two-col">
+            <div class="baby-card">
+              <span class="baby-emoji-big" id="baby-em">🍋</span>
+              <div class="baby-name-big" id="baby-nm">Size of a lime</div>
+              <div class="baby-size-sub" id="baby-sz">~5.4 cm · ~14 g</div>
+            </div>
+            <div>
+              <div class="card-head">This week's highlights</div>
+              <div class="tips" id="wk-tips"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MILESTONES -->
+      <div id="preg-milestones" class="preg-tab" style="display:none;">
+        <div class="content-header">
+          <div class="content-title">Pregnancy Milestones</div>
+          <div class="content-sub">Key moments in your pregnancy journey</div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">First trimester (Weeks 1–13)</div>
+            <div class="tl">
+              <div class="tl-item"><div class="tl-wk">Wk 4</div><div class="tl-body"><div class="tl-title">Implantation</div><div class="tl-desc">Embryo attaches to uterine wall. Pregnancy test turns positive.</div></div></div>
+              <div class="tl-item"><div class="tl-wk">Wk 6</div><div class="tl-body"><div class="tl-title">Heartbeat begins</div><div class="tl-desc">Cardiac activity detectable via transvaginal ultrasound.</div></div></div>
+              <div class="tl-item"><div class="tl-wk">Wk 8</div><div class="tl-body"><div class="tl-title">All organs forming</div><div class="tl-desc">Brain, spine, limb buds, and facial features developing.</div></div></div>
+              <div class="tl-item"><div class="tl-wk">Wk 12</div><div class="tl-body"><div class="tl-title">End of first trimester</div><div class="tl-desc">Miscarriage risk drops significantly. Nuchal scan recommended.</div></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">Second trimester (Weeks 14–27)</div>
+            <div class="tl">
+              <div class="tl-item"><div class="tl-wk">Wk 16</div><div class="tl-body"><div class="tl-title">Quickening possible</div><div class="tl-desc">First fetal movements may be felt by sensitive mothers.</div></div></div>
+              <div class="tl-item"><div class="tl-wk">Wk 20</div><div class="tl-body"><div class="tl-title">Anatomy scan</div><div class="tl-desc">Detailed ultrasound. Gender can be determined. Halfway point!</div></div></div>
+              <div class="tl-item"><div class="tl-wk">Wk 24</div><div class="tl-body"><div class="tl-title">Viability milestone</div><div class="tl-desc">Baby could survive outside the womb with specialist care.</div></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:1.5rem;">
+          <div class="card-head">Third trimester (Weeks 28–40)</div>
+          <div class="three-col">
+            <div><div class="tl-wk" style="color:var(--teal-dark); font-size:14px; margin-bottom:4px;">Week 28</div><div class="tl-title">Third trimester</div><div class="tl-desc" style="font-size:12px; color:var(--text-muted); margin-top:2px;">Eyes open, kick counts begin</div></div>
+            <div><div class="tl-wk" style="color:var(--teal-dark); font-size:14px; margin-bottom:4px;">Week 36</div><div class="tl-title">Early term</div><div class="tl-desc" style="font-size:12px; color:var(--text-muted); margin-top:2px;">Head may engage. Prep hospital bag.</div></div>
+            <div><div class="tl-wk" style="color:var(--teal-dark); font-size:14px; margin-bottom:4px;">Week 40</div><div class="tl-title">Due date</div><div class="tl-desc" style="font-size:12px; color:var(--text-muted); margin-top:2px;">Full term. Baby could arrive anytime!</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- APPOINTMENTS -->
+      <div id="preg-reminders" class="preg-tab" style="display:none;">
+        <div class="content-header">
+          <div class="content-title">Appointments & Reminders</div>
+          <div class="content-sub">Upcoming checks and supplements to stay on top of</div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">Upcoming appointments</div>
+            <div class="tips">
+              <div class="tip"><span class="tip-ico">📅</span><span class="tip-txt"><strong>Week 12 scan</strong> — Book with your OB/GYN this week for nuchal translucency scan</span></div>
+              <div class="tip"><span class="tip-ico">🩸</span><span class="tip-txt"><strong>Blood tests at week 16</strong> — Triple marker / quad marker screening</span></div>
+              <div class="tip"><span class="tip-ico">🔊</span><span class="tip-txt"><strong>Anatomy scan at week 20</strong> — Detailed fetal anatomy ultrasound</span></div>
+              <div class="tip"><span class="tip-ico">💉</span><span class="tip-txt"><strong>Gestational diabetes screen</strong> — Week 24–28 glucose challenge test</span></div>
+              <div class="tip"><span class="tip-ico">🏥</span><span class="tip-txt"><strong>Group B strep test</strong> — Week 35–37 swab test</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">Daily supplements</div>
+            <div class="tips">
+              <div class="tip"><span class="tip-ico">💊</span><span class="tip-txt"><strong>Folic acid 400mcg</strong> — Daily throughout pregnancy. Prevents neural tube defects.</span></div>
+              <div class="tip"><span class="tip-ico">⚙️</span><span class="tip-txt"><strong>Iron 60mg</strong> — From week 14 onwards or if anaemia detected</span></div>
+              <div class="tip"><span class="tip-ico">☀️</span><span class="tip-txt"><strong>Vitamin D 400 IU</strong> — Especially important in low-sunlight months</span></div>
+              <div class="tip"><span class="tip-ico">🐟</span><span class="tip-txt"><strong>DHA / Omega-3</strong> — Supports baby's brain and eye development</span></div>
+            </div>
+            <div class="alert alert-amber" style="margin-top:1rem;">Always confirm supplement dosages with your doctor — individual needs vary.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ ABOUT PAGE ════════════════════════ -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <h1>About HealthHer</h1>
+    <p>A final-year portfolio project combining React, Node.js, Python ML, and MongoDB to solve a real research problem in women's digital health.</p>
+  </div>
+
+  <div class="about-section">
+    <div class="section-label">Research background</div>
+    <div class="section-title">Built on real academic research</div>
+    <p style="color:var(--text-muted); line-height:1.7; font-weight:300; max-width:700px; margin-bottom:2rem;">Studies show that existing period apps lack accuracy and personalisation. ML models improve prediction of cycles and ovulation. This project directly addresses those research gaps using a production-grade full stack architecture.</p>
+    <div class="about-grid">
+      <div class="about-card">
+        <span class="about-card-ico">🤖</span>
+        <h3>AI Prediction</h3>
+        <p>Linear regression model on cycle history, served via Python Flask API called by Node.js backend. Improves accuracy with each new cycle logged.</p>
+      </div>
+      <div class="about-card">
+        <span class="about-card-ico">🔒</span>
+        <h3>Privacy First</h3>
+        <p>AES-256 encryption for all health data. Inspired by Guardian research on data risks in period tracking apps. Local storage option planned.</p>
+      </div>
+      <div class="about-card">
+        <span class="about-card-ico">📊</span>
+        <h3>PCOS Detection</h3>
+        <p>Automatic cycle variation analysis flags potential irregularity beyond 7-day clinical threshold, prompting users to consult a doctor.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:3rem;">
+      <div class="section-label">Tech stack</div>
+      <div class="section-title">Full-stack architecture</div>
+      <div class="tech-stack">
+        <div class="tech-item">
+          <span class="tech-tag" style="background:var(--blue-light); color:var(--blue-dark);">Frontend</span>
+          <div class="tech-info"><h5>React.js</h5><p>Component-based UI with hooks for state management</p></div>
+        </div>
+        <div class="tech-item">
+          <span class="tech-tag" style="background:var(--teal-light); color:var(--teal-dark);">Backend</span>
+          <div class="tech-info"><h5>Node.js + Express</h5><p>REST API for data management and ML service calls</p></div>
+        </div>
+        <div class="tech-item">
+          <span class="tech-tag" style="background:var(--pink-light); color:var(--pink-dark);">ML</span>
+          <div class="tech-info"><h5>Python + Flask + scikit-learn</h5><p>Linear regression prediction model served as API</p></div>
+        </div>
+        <div class="tech-item">
+          <span class="tech-tag" style="background:var(--amber-light); color:#7a4e08;">Database</span>
+          <div class="tech-info"><h5>MongoDB</h5><p>Users, cycles, symptoms, and pregnancy collections</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <strong>HealthHer</strong> — AI-Driven Personalised Menstrual, Ovulation & Pregnancy Monitoring System<br>
+    Final Year B.E. Computer Science Portfolio Project · Tiruppur, Tamil Nadu<br>
+    <span style="font-size:12px; margin-top:6px; display:block; opacity:0.6;">For educational and portfolio purposes only. Not a substitute for professional medical advice.</span>
+  </footer>
+</div>
+
+<!-- ════════════════════════ JAVASCRIPT ════════════════════════ -->
+<script>
+// ─── PAGE ROUTING ───
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  const navEl = document.getElementById('nav-' + name);
+  if (navEl) navEl.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ─── TAB SWITCHING ───
+function switchTab(prefix, name, el) {
+  document.querySelectorAll('.' + prefix + '-tab').forEach(t => t.style.display = 'none');
+  document.getElementById(prefix + '-' + name).style.display = 'block';
+  document.querySelectorAll('.sidebar-item').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+}
+function teenTab(name, el) { switchTab('teen', name, el); }
+function adultTab(name, el) { switchTab('adult', name, el); }
+function pregTab(name, el) { switchTab('preg', name, el); }
+
+// ─── CALENDAR BUILDER ───
+function buildCal(id, period, fertile, ovulation) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.innerHTML = '';
+  ['S','M','T','W','T','F','S'].forEach(d => {
+    const h = document.createElement('div');
+    h.className = 'cal-hdr';
+    h.textContent = d;
+    el.appendChild(h);
+  });
+  const firstDay = new Date(2026, 4, 1).getDay();
+  for (let i = 0; i < firstDay; i++) {
+    const e = document.createElement('div');
+    e.className = 'cal-day empty';
+    el.appendChild(e);
+  }
+  for (let d = 1; d <= 31; d++) {
+    const day = document.createElement('div');
+    day.textContent = d;
+    let cls = 'cal-day';
+    if (d === 2) cls += ' today';
+    if (period.includes(d)) cls += ' period';
+    else if (d === ovulation) cls += ' ovulation';
+    else if (fertile.includes(d)) cls += ' fertile';
+    day.className = cls;
+    el.appendChild(day);
+  }
+}
+
+buildCal('teen-cal-grid', [1,2,3,4,5], [], null);
+buildCal('adult-cal-grid', [1,2,3,4,5], [11,12,13,15,16], 14);
+buildCal('adult-cal-big',  [1,2,3,4,5], [11,12,13,15,16], 14);
+
+// ─── AI PREDICTION ───
+function fmtDate(dateStr, addDays) {
+  const d = new Date(dateStr);
+  d.setDate(d.getDate() + addDays);
+  return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+function runPrediction() {
+  const c1 = parseFloat(document.getElementById('c1').value) || 28;
+  const c2 = parseFloat(document.getElementById('c2').value) || 28;
+  const c3 = parseFloat(document.getElementById('c3').value) || 28;
+  const c4v = document.getElementById('c4').value;
+  const c4 = c4v ? parseFloat(c4v) : null;
+  const last = document.getElementById('last-date').value;
+  if (!last) return;
+
+  const cycles = c4 ? [c1, c2, c3, c4] : [c1, c2, c3];
+  const avg = Math.round(cycles.reduce((a, b) => a + b, 0) / cycles.length);
+
+  const nextPeriod = fmtDate(last, avg);
+  const ovulation  = fmtDate(last, avg - 14);
+  const fertStart  = fmtDate(last, avg - 19);
+  const fertEnd    = fmtDate(last, avg - 13);
+
+  document.getElementById('pred-date').textContent = nextPeriod;
+  document.getElementById('pred-details').innerHTML =
+    `Estimated ovulation: <strong>${ovulation}</strong><br>
+     Fertile window: <strong>${fertStart}</strong> – <strong>${fertEnd}</strong><br>
+     Average cycle: <strong>${avg} days</strong> (${cycles.length} cycles)`;
+  document.getElementById('pred-result').classList.add('show');
+}
+
+// ─── PCOS CHECK ───
+function checkPCOS() {
+  const vals = [
+    parseFloat(document.getElementById('p1').value),
+    parseFloat(document.getElementById('p2').value),
+    parseFloat(document.getElementById('p3').value),
+    parseFloat(document.getElementById('p4').value)
+  ].filter(v => !isNaN(v));
+  if (vals.length < 2) return;
+
+  const avg = (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1);
+  const variation = Math.max(...vals) - Math.min(...vals);
+  const maxCycle = Math.max(...vals);
+
+  let level, detail, color;
+  if (maxCycle > 35 || variation > 10) {
+    level = 'High — consult a doctor';
+    detail = `Variation of ${variation} days detected (max: ${maxCycle} days). Cycles longer than 35 days or variation >10 days may indicate PCOS. Please consult a gynaecologist.`;
+    color = '#E24B4A';
+  } else if (variation > 6) {
+    level = 'Moderate — worth monitoring';
+    detail = `Variation of ${variation} days detected. Avg cycle: ${avg} days. Mild irregularity detected — track for 2 more cycles and consider discussing with your doctor.`;
+    color = '#BA7517';
+  } else {
+    level = 'Low — cycles are regular';
+    detail = `Variation of only ${variation} days across ${vals.length} cycles. Average: ${avg} days. Your cycles are regular — PCOS risk based on cycle data is low.`;
+    color = '#1D9E75';
+  }
+
+  document.getElementById('pcos-level').textContent = level;
+  document.getElementById('pcos-level').style.color = color;
+  document.getElementById('pcos-detail').textContent = detail;
+  document.getElementById('pcos-result').classList.add('show');
+}
+
+// ─── PREGNANCY WEEK DATA ───
+const weekData = {
+  4:  { em:'🫘', nm:'Size of a poppy seed', sz:'~0.2 cm · ~0.4 g', tips:['Implantation occurring now','Pregnancy test may turn positive','Avoid alcohol and smoking'] },
+  6:  { em:'🫐', nm:'Size of a lentil', sz:'~0.6 cm · ~0.5 g', tips:['Heartbeat may be visible on scan','Morning sickness often begins','Folic acid critical now'] },
+  8:  { em:'🍓', nm:'Size of a raspberry', sz:'~1.6 cm · ~1 g', tips:['All major organs forming','Fingers and toes visible','First prenatal appointment recommended'] },
+  10: { em:'🍊', nm:'Size of a kumquat', sz:'~3.1 cm · ~4 g', tips:['Baby is fully formed — now growing','Can make tiny movements','Nausea may begin easing soon'] },
+  12: { em:'🍋', nm:'Size of a lime', sz:'~5.4 cm · ~14 g', tips:['End of first trimester!','Miscarriage risk drops significantly','Book your 12-week ultrasound now'] },
+  14: { em:'🍑', nm:'Size of a peach', sz:'~8.7 cm · ~43 g', tips:['Second trimester begins','Energy levels often improve','Facial expressions forming'] },
+  16: { em:'🥑', nm:'Size of an avocado', sz:'~11.6 cm · ~100 g', tips:['Baby can hear your voice now','Facial features fully developed','Anatomy scan coming at week 20'] },
+  20: { em:'🍌', nm:'Size of a banana', sz:'~16.4 cm · ~300 g', tips:['Halfway point!','Anatomy scan this week','Baby is swallowing amniotic fluid'] },
+  24: { em:'🌽', nm:'Size of an ear of corn', sz:'~30 cm · ~600 g', tips:['Lungs developing rapidly','Baby has a sleep/wake cycle now','Viability milestone reached'] },
+  28: { em:'🥦', nm:'Size of a large broccoli', sz:'~37 cm · ~1 kg', tips:['Third trimester begins!','Baby\'s eyes can open','Start counting kicks daily'] },
+  32: { em:'🥥', nm:'Size of a coconut', sz:'~42 cm · ~1.7 kg', tips:['Bones hardening (skull stays soft)','Baby practicing breathing','Start thinking about your birth plan'] },
+  36: { em:'🍈', nm:'Size of a honeydew', sz:'~47 cm · ~2.6 kg', tips:['Early term milestone','Head may engage into pelvis','Hospital bag should be ready'] },
+  40: { em:'🎃', nm:'Size of a small pumpkin', sz:'~51 cm · ~3.4 kg', tips:['Full term — due date!','Baby could arrive any moment','Stay calm and trust your body'] }
+};
+
+let currentWeek = 12;
+
+function getWkData(w) {
+  const keys = Object.keys(weekData).map(Number).sort((a, b) => a - b);
+  let best = keys[0];
+  for (const k of keys) { if (k <= w) best = k; }
+  return weekData[best];
+}
+
+function getTrimester(w) {
+  if (w <= 13) return 'First trimester';
+  if (w <= 27) return 'Second trimester';
+  return 'Third trimester';
+}
+
+function getTrimesterClass(w) {
+  if (w <= 13) return 't1';
+  if (w <= 27) return 't2';
+  return 't3';
+}
+
+function renderWeek() {
+  const d = getWkData(currentWeek);
+  document.getElementById('wk-label').textContent = 'Week ' + currentWeek;
+  document.getElementById('baby-em').textContent = d.em;
+  document.getElementById('baby-nm').textContent = d.nm;
+  document.getElementById('baby-sz').textContent = d.sz;
+  const tri = document.getElementById('trimester-tag');
+  tri.textContent = getTrimester(currentWeek);
+  document.getElementById('preg-prog').style.width = Math.round((currentWeek / 40) * 100) + '%';
+  const tipsEl = document.getElementById('wk-tips');
+  tipsEl.innerHTML = d.tips.map(t =>
+    `<div class="tip"><span class="tip-ico">✓</span><span class="tip-txt">${t}</span></div>`
+  ).join('');
+}
+
+function changeWeek(delta) {
+  currentWeek = Math.max(4, Math.min(40, currentWeek + delta));
+  renderWeek();
+}
+
+renderWeek();
+</script>
+</body>
+</html>
